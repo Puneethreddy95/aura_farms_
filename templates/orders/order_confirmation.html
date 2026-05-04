@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Order Confirmed — Aura Farms{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:700px;">
+    <div class="card text-center" style="padding:50px 30px;margin:40px auto;">
+        <div style="font-size:4em;margin-bottom:16px;">✅</div>
+        <h1 style="font-family:var(--font-heading);font-size:2em;margin-bottom:8px;">Order Placed!</h1>
+        <p class="text-muted mb-3">Thank you for your order. We'll confirm it shortly.</p>
+
+        <div style="background:var(--bg-section);border-radius:var(--radius-md);padding:24px;text-align:left;margin:24px 0;">
+            <div class="cart-summary-row"><span>Order Number</span><strong>{{ order.order_number }}</strong></div>
+            <div class="cart-summary-row"><span>Status</span><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></div>
+            <div class="cart-summary-row"><span>Payment</span><span>{{ order.get_payment_method_display }}</span></div>
+            <div class="cart-summary-row cart-summary-total"><span>Total</span><span>₹{{ order.total_amount|floatformat:0 }}</span></div>
+        </div>
+
+        <h3 style="font-family:var(--font-heading);margin-bottom:12px;text-align:left;">Items Ordered</h3>
+        {% for item in order_items %}
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.9em;text-align:left;">
+            <span>{{ item.product_name }} ({{ item.weight }}kg × {{ item.quantity }})</span>
+            <span>₹{{ item.subtotal|floatformat:0 }}</span>
+        </div>
+        {% endfor %}
+
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;">
+            <a href="https://wa.me/919573055453?text=Hi! I just placed order {{ order.order_number }}. Please confirm." target="_blank" class="btn btn-whatsapp btn-lg">📱 Confirm on WhatsApp</a>
+            <a href="{% url 'product_list' %}" class="btn btn-outline">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

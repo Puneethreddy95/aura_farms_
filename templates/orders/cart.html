@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Shopping Cart — Aura Farms{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><span>Cart</span></div>
+        <h1>🛒 Shopping Cart</h1>
+    </div>
+
+    {% if cart_items %}
+    <div style="display:grid;grid-template-columns:1fr 350px;gap:30px;" class="cart-layout">
+        <div class="card">
+            <table class="cart-table">
+                <thead><tr><th>Product</th><th>Weight</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+                <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+                        <div class="cart-item-info">
+                            <img src="{{ item.product.get_image_url }}" alt="{{ item.product.name }}" class="cart-item-img">
+                            <div>
+                                <div class="cart-item-name">{{ item.product.name }}</div>
+                                <div class="text-muted" style="font-size:0.85em;">₹{{ item.product.price|floatformat:0 }}/kg</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ item.weight }} kg</td>
+                    <td>
+                        <form method="post" action="{% url 'update_cart' item.id %}" style="display:flex;align-items:center;gap:4px;">
+                            {% csrf_token %}
+                            <div class="qty-control">
+                                <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="qty-input" onchange="this.form.submit()">
+                                <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                            </div>
+                        </form>
+                    </td>
+                    <td><strong>₹{{ item.subtotal|floatformat:0 }}</strong></td>
+                    <td>
+                        <form method="post" action="{% url 'remove_from_cart' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm" title="Remove">✕</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div>
+            <div class="card">
+                <h3 style="font-family:var(--font-heading);margin-bottom:16px;">Order Summary</h3>
+                <div class="cart-summary-row"><span>Items ({{ cart.total_items }})</span><span>₹{{ cart.total_price|floatformat:0 }}</span></div>
+                <div class="cart-summary-row"><span>Delivery</span><span style="color:var(--primary);">Free</span></div>
+                <div class="cart-summary-row cart-summary-total"><span>Total</span><span>₹{{ cart.total_price|floatformat:0 }}</span></div>
+                <a href="{% url 'checkout' %}" class="btn btn-primary btn-block mt-3">Proceed to Checkout</a>
+                <a href="{% url 'product_list' %}" class="btn btn-outline btn-block mt-1">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any products yet.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg">Browse Products</a>
+    </div>
+    {% endif %}
+</div>
+
+{% block extra_css %}
+<style>
+@media(max-width:768px){ .cart-layout{grid-template-columns:1fr !important;} }
+</style>
+{% endblock %}
+{% endblock %}

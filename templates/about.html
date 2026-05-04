@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}About Us — Aura Farms{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero" style="padding:60px 20px;">
+    <h1>About Aura Farms</h1>
+    <p>Your trusted partner in agriculture since 15+ years</p>
+</section>
+
+<div class="container">
+    <section class="section">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;" class="about-grid">
+            <div>
+                <h2 class="section-title">Our Story</h2>
+                <p style="line-height:1.8;color:var(--text-secondary);">
+                    Aura Farms was founded with a simple mission — to bring the freshest, purest agricultural products directly from our farms to your table. Based in Chillapuram, Miryalaguda, Nalgonda, we have been serving customers across Telangana and beyond for over 15 years.
+                </p>
+                <p style="line-height:1.8;color:var(--text-secondary);margin-top:16px;">
+                    We take pride in our sustainable farming practices and commitment to quality. Every grain of rice, every bag of produce undergoes strict quality checks before reaching our customers.
+                </p>
+            </div>
+            <div>
+                <h2 class="section-title">Our Mission</h2>
+                <p style="line-height:1.8;color:var(--text-secondary);">
+                    To become India's most trusted farm-to-home agricultural brand by providing premium quality products at honest prices, while supporting sustainable farming and local communities.
+                </p>
+                <div class="features-grid mt-3" style="grid-template-columns:1fr 1fr;">
+                    <div class="feature-card"><div class="feature-icon">🌱</div><h3>Sustainable</h3></div>
+                    <div class="feature-card"><div class="feature-icon">🤝</div><h3>Trusted</h3></div>
+                    <div class="feature-card"><div class="feature-icon">💯</div><h3>Quality</h3></div>
+                    <div class="feature-card"><div class="feature-icon">💰</div><h3>Fair Prices</h3></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-section);border-radius:var(--radius-lg);padding:40px;">
+        <div class="stats-grid">
+            <div class="stat-card"><h3>1000+</h3><p>Happy Customers</p></div>
+            <div class="stat-card"><h3>50+</h3><p>Products</p></div>
+            <div class="stat-card"><h3>15+</h3><p>Years Experience</p></div>
+            <div class="stat-card"><h3>10+</h3><p>Rice Varieties</p></div>
+        </div>
+    </section>
+</div>
+
+{% block extra_css %}
+<style>@media(max-width:768px){ .about-grid{grid-template-columns:1fr !important;} }</style>
+{% endblock %}
+{% endblock %}

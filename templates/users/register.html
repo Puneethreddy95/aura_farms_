@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Register — Aura Farms{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Create Account</h1>
+        <p class="subtitle">Join Aura Farms and start shopping</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <small style="color:#e74c3c;">{{ field.errors.0 }}</small>
+                {% endif %}
+                {% if field.help_text %}
+                <small class="text-muted" style="font-size:0.8em;">{{ field.help_text }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary btn-block btn-lg mt-2">Create Account</button>
+        </form>
+
+        <p class="text-center mt-3" style="font-size:0.9em;">
+            Already have an account? <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "aura/base.html" %}
+
+{% block title %}Contact Us - Aura Farms{% endblock %}
+
+{% block content %}
+<h2>Contact Us</h2>
+<p>We'd love to hear from you! Get in touch with us using the information below.</p>
+
+<h3>Contact Information</h3>
+<p><strong>Email:</strong> info@aurafarms.com</p>
+<p><strong>Phone:</strong> +1-800-123-4567</p>
+<p><strong>Address:</strong> 123 Agriculture Lane, Farm City, ST 12345</p>
+
+<h3>Send us a Message</h3>
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div>
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+    </div>
+    <button type="submit">Send Message</button>
+</form>
+
+<style>
+    form div {
+        margin: 15px 0;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    button {
+        background-color: #34495e;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #2c3e50;
+    }
+</style>
+{% endblock %}

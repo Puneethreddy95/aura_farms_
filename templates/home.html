@@ -1,0 +1,134 @@
+﻿{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}Aura Farms — Buy Premium Rice, Grains & Agricultural Products Online | Farm to Home Delivery{% endblock %}
+{% block meta_description %}Aura Farms — Buy premium Sona Masoori, Basmati rice, organic brown rice, millets & wheat online. Farm fresh agricultural products from Telangana delivered to your doorstep. Best prices, pure quality!{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <h1>Farm Fresh, Delivered to You</h1>
+        <p>Premium quality rice, grains & agricultural products — sourced directly from our farms in Telangana.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="{% url 'product_list' %}" class="btn btn-accent btn-lg">🛒 Shop Now</a>
+            <a href="https://wa.me/919573055453" target="_blank" class="btn btn-whatsapp btn-lg">📱 WhatsApp Order</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><h3>1000+</h3><p>Happy Customers</p></div>
+            <div class="stat-card"><h3>50+</h3><p>Product Varieties</p></div>
+            <div class="stat-card"><h3>15 Years</h3><p>In Business</p></div>
+            <div class="stat-card"><h3>100%</h3><p>Pure Quality</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+{% if categories %}
+<section class="section" style="background:var(--bg-section);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Browse our wide range of farm-fresh products</p>
+        </div>
+        <div class="features-grid">
+            {% for cat in categories %}
+            <a href="{% url 'category_detail' cat.slug %}" class="feature-card" style="text-decoration:none;">
+                <div class="feature-icon">
+                    {% if cat.slug == 'rice' %}🍚{% elif cat.slug == 'grains-cereals' %}🌾{% elif cat.slug == 'vegetables' %}🥬{% else %}📦{% endif %}
+                </div>
+                <h3>{{ cat.name }}</h3>
+                <p>{{ cat.description|truncatewords:15 }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Products -->
+{% if featured_products %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Our best sellers, hand-picked for you</p>
+        </div>
+        <div class="products-grid">
+            {% for product in featured_products %}
+            <div class="product-card">
+                <div class="product-card-image">
+                    <img src="{{ product.get_image_url }}" alt="{{ product.name }}">
+                    <span class="product-badge">Featured</span>
+                </div>
+                <div class="product-card-body">
+                    <span class="category-tag">{{ product.category.name }}</span>
+                    <h3>{{ product.name }}</h3>
+                    <p class="description">{{ product.description|truncatewords:15 }}</p>
+                </div>
+                <div class="product-card-footer">
+                    <span class="product-price">₹{{ product.price|floatformat:0 }} <small>/kg</small></span>
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary btn-sm">View</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'product_list' %}" class="btn btn-outline">View All Products →</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Features -->
+<section class="section" style="background:var(--bg-section);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose Aura Farms?</h2>
+            <p class="section-subtitle">Quality you can trust, prices you'll love</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>100% Pure & Natural</h3>
+                <p>No artificial additives. Pure natural products straight from our farms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Quick shipping to your doorstep anywhere across India.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Farm-direct pricing without any middlemen. Save more!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Quality Assured</h3>
+                <p>Every product undergoes strict quality checks before dispatch.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+    <div class="container">
+        <div class="cta-banner">
+            <h2>Ready to Order?</h2>
+            <p>Contact us on WhatsApp for bulk orders and special pricing!</p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                <a href="{% url 'product_list' %}" class="btn btn-accent btn-lg">Browse Products</a>
+                <a href="https://wa.me/919573055453?text=Hi! I'd like to place an order" target="_blank" class="btn btn-whatsapp btn-lg">📱 WhatsApp Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

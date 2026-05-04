@@ -1,0 +1,250 @@
+﻿{% load static humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>{% block title %}Aura Farms — Premium Rice & Agricultural Products | Farm to Home{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Aura Farms — Shop premium Sona Masoori, Basmati rice, organic grains & millets. Farm fresh agricultural products delivered to your doorstep from Telangana. Order online!{% endblock %}">
+    <meta name="keywords" content="Aura Farms, rice online, buy rice, Sona Masoori rice, Basmati rice, organic rice, farm products, Telangana rice, premium rice, agricultural products, Miryalaguda, Nalgonda, farm to home delivery">
+    <meta name="author" content="Aura Farms">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <!-- Open Graph (Facebook, WhatsApp, Instagram) -->
+    <meta property="og:title" content="{% block og_title %}Aura Farms — Premium Rice & Agricultural Products{% endblock %}">
+    <meta property="og:description" content="Shop premium Sona Masoori, Basmati rice & organic grains. Farm fresh, delivered to your doorstep from Telangana.">
+    <meta property="og:image" content="{% static 'images/icon-512.png' %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Aura Farms">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aura Farms — Premium Rice & Agricultural Products">
+    <meta name="twitter:description" content="Shop premium Sona Masoori, Basmati rice & organic grains. Farm fresh, delivered to your doorstep.">
+    <meta name="twitter:image" content="{% static 'images/icon-512.png' %}">
+
+    <!-- PWA / App Install -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#1a7a4c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Aura Farms">
+    <link rel="apple-touch-icon" href="{% static 'images/icon-192.png' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/icon-192.png' %}">
+    <link rel="shortcut icon" href="{% static 'images/icon-192.png' %}">
+
+    <!-- Structured Data (JSON-LD) for Google Rich Results -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Aura Farms",
+      "url": "{{ request.scheme }}://{{ request.get_host }}",
+      "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/icon-512.png' %}",
+      "description": "Premium agricultural products — rice, grains & millets. Farm to home delivery from Telangana.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Chillapuram",
+        "addressLocality": "Miryalaguda",
+        "addressRegion": "Telangana",
+        "postalCode": "508207",
+        "addressCountry": "IN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-9573055453",
+        "contactType": "customer service",
+        "availableLanguage": ["English", "Telugu", "Hindi"]
+      },
+      "sameAs": [
+        "https://wa.me/919573055453"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Aura Farms",
+      "url": "{{ request.scheme }}://{{ request.get_host }}",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ request.scheme }}://{{ request.get_host }}/products/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    {% block structured_data %}{% endblock %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">Aura<span>Farms</span></span>
+            </a>
+
+            <button class="hamburger" aria-label="Menu">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                <li><a href="{% url 'product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}active{% endif %}">Products</a></li>
+                <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+                <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="{% url 'cart' %}" class="cart-link" title="Cart">
+                    🛒
+                    {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+                </a>
+
+                {% if user.is_authenticated %}
+                <div class="user-menu">
+                    <button class="user-btn">👤 {{ user.first_name|default:user.username }}</button>
+                    <div class="user-dropdown">
+                        <a href="{% url 'profile' %}">👤 My Profile</a>
+                        <a href="{% url 'wishlist' %}">❤️ Wishlist</a>
+                        <a href="{% url 'order_history' %}">📦 My Orders</a>
+                        {% if user.is_staff %}<a href="{% url 'admin:index' %}">⚙️ Admin</a>{% endif %}
+                        <a href="{% url 'logout' %}">🚪 Logout</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="auth-links">
+                    <a href="{% url 'login' %}" class="btn-login">Login</a>
+                    <a href="{% url 'register' %}" class="btn-signup">Sign Up</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="container mt-2">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- PWA Install Banner -->
+    <div id="pwa-install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#0f1a12,#1a7a4c);color:#fff;padding:16px 24px;z-index:9999;box-shadow:0 -4px 20px rgba(0,0,0,0.3);animation:slideUp 0.5s ease;">
+        <div style="display:flex;align-items:center;justify-content:space-between;max-width:800px;margin:0 auto;gap:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <img src="{% static 'images/icon-192.png' %}" style="width:48px;height:48px;border-radius:12px;" alt="Aura Farms">
+                <div>
+                    <strong style="font-size:1.1em;">Install Aura Farms App</strong>
+                    <p style="font-size:0.85em;opacity:0.8;margin:2px 0 0;">Shop faster, get notifications & work offline</p>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button onclick="installPWA()" style="background:#c8a951;color:#0f1a12;border:none;padding:10px 24px;border-radius:25px;font-weight:700;cursor:pointer;">Install</button>
+                <button onclick="dismissPWA()" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:10px 16px;border-radius:25px;cursor:pointer;">Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>🌾 Aura Farms</h3>
+                    <p>Your trusted partner for premium agricultural products. Direct from farm to your home — fresh, pure & affordable.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'product_list' %}">Products</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul>
+                        {% for cat in nav_categories %}
+                        <li><a href="{% url 'category_detail' cat.slug %}">{{ cat.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>📞 +91-9573-055-453</li>
+                        <li>📧 info@aurafarms.com</li>
+                        <li>📍 Chillapuram, Miryalaguda, Nalgonda</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- PWA Service Worker + Install -->
+    <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((reg) => console.log('SW registered:', reg.scope))
+          .catch((err) => console.log('SW failed:', err));
+      });
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      // Show install banner if not dismissed before
+      if (!localStorage.getItem('pwa-dismissed')) {
+        document.getElementById('pwa-install-banner').style.display = 'block';
+      }
+    });
+
+    function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((result) => {
+          if (result.outcome === 'accepted') {
+            console.log('PWA installed');
+          }
+          deferredPrompt = null;
+          document.getElementById('pwa-install-banner').style.display = 'none';
+        });
+      }
+    }
+
+    function dismissPWA() {
+      document.getElementById('pwa-install-banner').style.display = 'none';
+      localStorage.setItem('pwa-dismissed', 'true');
+    }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

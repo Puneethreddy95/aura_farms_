@@ -1,0 +1,47 @@
+﻿{% extends "base.html" %}
+{% load humanize %}
+{% block title %}UPI Payment — Order {{ order.order_number }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:600px;">
+    <div class="card text-center" style="padding:40px;margin:40px auto;">
+        <div style="font-size:3em;margin-bottom:12px;">📱</div>
+        <h1 style="font-family:var(--font-heading);font-size:1.8em;margin-bottom:8px;">Pay via UPI</h1>
+        <p class="text-muted mb-3">Scan the QR code or use the UPI link to complete payment</p>
+
+        <!-- Order Info -->
+        <div style="background:var(--bg-section);border-radius:var(--radius-md);padding:16px;margin-bottom:24px;">
+            <div class="cart-summary-row"><span>Order</span><strong>{{ order.order_number }}</strong></div>
+            <div class="cart-summary-row cart-summary-total"><span>Amount</span><span>₹{{ order.total_amount|floatformat:0 }}</span></div>
+        </div>
+
+        <!-- QR Code -->
+        <div style="background:#fff;display:inline-block;padding:20px;border-radius:var(--radius-md);border:2px solid var(--border);margin-bottom:24px;">
+            <img src="{{ qr_code }}" alt="UPI QR Code" style="width:250px;height:250px;">
+        </div>
+
+        <p style="font-size:0.9em;color:var(--text-secondary);margin-bottom:8px;">UPI ID: <strong>9573055453@ybl</strong></p>
+
+        <!-- Pay Now Button (mobile deep link) -->
+        <a href="{{ upi_link }}" class="btn btn-primary btn-block btn-lg mb-3">📱 Open UPI App & Pay</a>
+
+        <hr style="margin:24px 0;border-color:var(--border);">
+
+        <!-- Confirm Payment -->
+        <h3 style="font-family:var(--font-heading);margin-bottom:12px;">Already Paid?</h3>
+        <p class="text-muted" style="font-size:0.9em;margin-bottom:16px;">Enter your UPI Transaction ID to confirm payment</p>
+
+        <form method="post" action="{% url 'confirm_upi_payment' order.order_number %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" name="transaction_id" class="form-control" placeholder="Enter UPI Transaction ID / UTR Number" required style="text-align:center;">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">✅ Confirm Payment</button>
+        </form>
+
+        <div style="margin-top:24px;">
+            <a href="{% url 'order_confirmation' order.order_number %}" class="btn btn-outline btn-sm">Skip — Pay Later (COD)</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

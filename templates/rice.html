@@ -1,0 +1,187 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Rice Collection - Aura Farms{% endblock %}
+
+{% block content %}
+
+<style>
+    .rice-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        margin: 20px 0;
+    }
+
+    .rice-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s;
+    }
+
+    .rice-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .rice-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .rice-info {
+        padding: 20px;
+    }
+
+    .rice-info h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .price-display {
+        color: #27ae60;
+        font-weight: bold;
+        font-size: 1.4em;
+        margin: 15px 0;
+    }
+
+    .quantity-select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-size: 1em;
+    }
+
+    .whatsapp-btn {
+        display: inline-block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 12px;
+        background: #25D366;
+        color: white;
+        text-align: center;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 1em;
+    }
+
+    .whatsapp-btn:hover {
+        background: #20ba58;
+    }
+
+    .title {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .title h1 {
+        color: #2c3e50;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .title p {
+        color: #666;
+        font-size: 1.1em;
+    }
+</style>
+
+<div class="title">
+    <h1>🍚 Premium Rice Collection</h1>
+    <p>Direct from our farms to your table - Fresh, Pure & Affordable</p>
+</div>
+
+<div class="rice-container">
+
+{% for rice in rice_list %}
+<div class="rice-card">
+    <img src="{{ rice.image }}" alt="{{ rice.name }}">
+
+    <div class="rice-info">
+        <h3>{{ rice.name }}</h3>
+
+        <!-- Quantity Selection -->
+        <label><strong>Select Quantity:</strong></label>
+        <select class="quantity-select" data-price="{{ rice.base_price }}" onchange="updatePrice(this)">
+            <option value="1">1 kg</option>
+            <option value="5">5 kg</option>
+            <option value="10">10 kg</option>
+            <option value="25">25 kg</option>
+        </select>
+
+        <div class="price-display">
+            Total: ₹ <span class="price" data-base="{{ rice.base_price }}">{{ rice.base_price }}</span>
+        </div>
+
+        <!-- WhatsApp Order Button -->
+        <a class="whatsapp-btn" href="https://wa.me/919573055453?text=Hi! I want to order {{ rice.name }}" target="_blank">
+            📱 Order via WhatsApp
+        </a>
+
+        <!-- Regular Order Button -->
+        <button class="whatsapp-btn" style="background: #34495e;" onclick="orderRice('{{ rice.name }}', '{{ rice.base_price }}')">
+            🛒 Place Order
+        </button>
+    </div>
+</div>
+{% endfor %}
+
+</div>
+
+<div style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%); color: white; padding: 40px; border-radius: 10px; text-align: center; margin: 40px 0;">
+    <h2>Need Help Ordering?</h2>
+    <p style="font-size: 1.1em; margin: 15px 0;">Contact us today for bulk orders and special pricing!</p>
+    <p>📞 WhatsApp: <strong>+91-9573-055-453</strong> | Email: <strong>info@aurafarms.com</strong></p>
+</div>
+<div>
+    <img src="{{ p.image.url }}" width="200">
+    <h3>{{ p.name }}</h3>
+    <p>₹ {{ p.price }}</p>
+</div>
+
+<script>
+    // Initialize prices on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.quantity-select').forEach(select => {
+            initializePrices(select);
+            updatePrice(select);
+        });
+    });
+
+    function initializePrices(select) {
+        const basePrice = parseInt(select.getAttribute('data-price'));
+        const options = select.querySelectorAll('option');
+        options.forEach(option => {
+            const qty = parseInt(option.value);
+            const price = qty * basePrice;
+            option.textContent = qty + ' kg - ₹' + price;
+        });
+    }
+
+    function updatePrice(select) {
+        const quantity = parseInt(select.value);
+        const basePrice = parseInt(select.getAttribute('data-price'));
+        const totalPrice = quantity * basePrice;
+        const priceSpan = select.closest('.rice-info').querySelector('.price');
+        priceSpan.textContent = totalPrice;
+    }
+
+    function orderRice(product, basePrice) {
+        const qty = prompt(`Enter quantity of ${product} (in kg):`, '1');
+        if (qty && qty > 0) {
+            const total = basePrice * qty;
+            const message = `✅ Order Created!\n\n📦 Product: ${product}\n💰 Price: ₹${basePrice}/kg\n📊 Quantity: ${qty} kg\n💵 Total: ₹${total}\n\n📱 Contact us on WhatsApp: +91-9573-055-453`;
+            alert(message);
+        }
+    }
+</script>
+
+{% endblock %}

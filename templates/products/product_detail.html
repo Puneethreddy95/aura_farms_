@@ -1,0 +1,138 @@
+﻿{% extends "base.html" %}
+{% load static humanize %}
+{% block title %}Buy {{ product.name }} Online — ₹{{ product.price|floatformat:0 }}/kg | Aura Farms{% endblock %}
+{% block meta_description %}Buy {{ product.name }} online at ₹{{ product.price|floatformat:0 }}/kg from Aura Farms. {{ product.description|truncatewords:25 }} Order now for farm-fresh delivery!{% endblock %}
+{% block og_title %}{{ product.name }} — ₹{{ product.price|floatformat:0 }}/kg | Aura Farms{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.name }}",
+  "description": "{{ product.description }}",
+  "image": "{{ request.scheme }}://{{ request.get_host }}{{ product.get_image_url }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "Aura Farms"
+  },
+  "category": "{{ product.category.name }}",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "INR",
+    "price": "{{ product.price }}",
+    "availability": "{% if product.in_stock %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "seller": {
+      "@type": "Organization",
+      "name": "Aura Farms"
+    }
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a><span>/</span>
+            <a href="{% url 'product_list' %}">Products</a><span>/</span>
+            <a href="{% url 'category_detail' product.category.slug %}">{{ product.category.name }}</a><span>/</span>
+            <span>{{ product.name }}</span>
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px;" class="product-detail-grid">
+        <!-- Image -->
+        <div>
+            <div style="border-radius:var(--radius-md);overflow:hidden;background:var(--bg-section);">
+                <img src="{{ product.get_image_url }}" alt="{{ product.name }}" style="width:100%;height:400px;object-fit:cover;">
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div>
+            <span class="category-tag" style="margin-bottom:8px;">{{ product.category.name }}</span>
+            <h1 style="font-family:var(--font-heading);font-size:2em;margin-bottom:8px;">{{ product.name }}</h1>
+            <p class="text-muted mb-2">{{ product.description }}</p>
+
+            <div style="font-size:2em;font-weight:700;color:var(--primary);margin:20px 0;">
+                ₹{{ product.price|floatformat:0 }} <small style="font-size:0.5em;color:var(--text-muted);font-weight:400;">per kg</small>
+            </div>
+
+            <p style="margin-bottom:20px;">
+                {% if product.in_stock %}
+                <span style="color:var(--primary);font-weight:600;">✅ In Stock</span>
+                <span class="text-muted"> — {{ product.stock }} units available</span>
+                {% else %}
+                <span style="color:#e74c3c;font-weight:600;">❌ Out of Stock</span>
+                {% endif %}
+            </p>
+
+            {% if product.in_stock %}
+            <form onsubmit="return addToCart({{ product.id }}, this);" method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Weight</label>
+                    <select name="weight" class="form-control" style="max-width:200px;">
+                        <option value="1">1 kg — ₹{{ product.price|floatformat:0 }}</option>
+                        <option value="5">5 kg — ₹{% widthratio product.price 1 5 %}</option>
+                        <option value="10">10 kg — ₹{% widthratio product.price 1 10 %}</option>
+                        <option value="25" selected>25 kg — ₹{% widthratio product.price 1 25 %}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <div class="qty-control">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="number" name="quantity" value="1" min="1" class="qty-input">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                </div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+                    <button type="submit" class="btn btn-primary btn-lg">🛒 Add to Cart</button>
+                    <a href="https://wa.me/919573055453?text=Hi! I want to order {{ product.name }}" target="_blank" class="btn btn-whatsapp btn-lg">📱 WhatsApp</a>
+                </div>
+            </form>
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'toggle_wishlist' product.id %}" style="margin-top:12px;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline btn-sm">{% if product.id in user_wishlist_ids %}❤️ In Wishlist{% else %}🤍 Add to Wishlist{% endif %}</button>
+            </form>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+    <section class="section">
+        <h2 class="section-title">Related Products</h2>
+        <div class="products-grid">
+            {% for rp in related_products %}
+            <div class="product-card">
+                <a href="{% url 'product_detail' rp.slug %}">
+                    <div class="product-card-image"><img src="{{ rp.get_image_url }}" alt="{{ rp.name }}"></div>
+                </a>
+                <div class="product-card-body">
+                    <h3><a href="{% url 'product_detail' rp.slug %}" style="color:inherit;">{{ rp.name }}</a></h3>
+                </div>
+                <div class="product-card-footer">
+                    <span class="product-price">₹{{ rp.price|floatformat:0 }} <small>/kg</small></span>
+                    <a href="{% url 'product_detail' rp.slug %}" class="btn btn-primary btn-sm">View</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+{% block extra_css %}
+<style>
+@media(max-width:768px){
+    .product-detail-grid{grid-template-columns:1fr !important;}
+}
+</style>
+{% endblock %}
+{% endblock %}

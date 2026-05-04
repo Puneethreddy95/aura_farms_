@@ -1,0 +1,57 @@
+﻿{% extends "base.html" %}
+{% block title %}Contact Us — Aura Farms{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>📞 Contact Us</h1>
+        <p class="text-muted">We'd love to hear from you!</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;" class="contact-grid">
+        <div class="card">
+            <h3 style="font-family:var(--font-heading);margin-bottom:20px;">Send us a Message</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" class="form-control" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" class="form-control" rows="5" required placeholder="How can we help?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+        </div>
+
+        <div>
+            <div class="card mb-3">
+                <h3 style="font-family:var(--font-heading);margin-bottom:16px;">Get in Touch</h3>
+                <div style="margin-bottom:16px;">
+                    <p><strong>📞 Phone</strong></p>
+                    <p class="text-muted">+91-9573-055-453</p>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <p><strong>📧 Email</strong></p>
+                    <p class="text-muted">info@aurafarms.com</p>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <p><strong>📍 Address</strong></p>
+                    <p class="text-muted">Chillapuram, Miryalaguda, Nalgonda, Telangana</p>
+                </div>
+            </div>
+
+            <a href="https://wa.me/919573055453?text=Hi! I have a question about Aura Farms products." target="_blank" class="btn btn-whatsapp btn-block btn-lg">📱 Chat on WhatsApp</a>
+        </div>
+    </div>
+</div>
+
+{% block extra_css %}
+<style>@media(max-width:768px){ .contact-grid{grid-template-columns:1fr !important;} }</style>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AURA FARMS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Aura Frams Effect */
+        .container {
+            padding: 50px;
+            text-align: center;
+            color: white;
+            border-radius: 20px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #00ffcc, #00ff66, #66ff00, #00ffcc);
+            z-index: -1;
+            filter: blur(15px);
+            animation: glow 5s infinite linear;
+        }
+
+        @keyframes glow {
+            0% { filter: blur(10px); }
+            50% { filter: blur(20px); }
+            100% { filter: blur(10px); }
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>_AURA FARMS</h1>
+        <p>Agriculture </p>
+    </div>
+
+</body>
+</html>

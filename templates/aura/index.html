@@ -1,0 +1,457 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Farms - Premium Agricultural Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            padding: 25px 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #27ae60;
+            transform: scale(1.05);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef') center/cover;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            margin: 20px;
+            border-radius: 10px;
+        }
+
+        .hero h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .hero button {
+            background-color: #27ae60;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background-color: #229954;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin: 15px 0;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quantity-selector input {
+            width: 70px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background-color: #27ae60;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .buy-btn:hover {
+            background-color: #229954;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #27ae60;
+        }
+
+        .feature-card h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                gap: 10px;
+                flex-direction: column;
+            }
+
+            nav a {
+                display: block;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 2em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🌾 Aura Farms</h1>
+        <p>Premium Quality Agricultural Products - Direct from Farm to Your Home</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/products/">All Products</a>
+        <a href="/rice/">Rice Collection</a>
+        <a href="/contact/">Contact</a>
+        <a href="/admin/">Admin Panel</a>
+    </nav>
+
+    <div class="hero">
+        <h2>Welcome to Aura Farms</h2>
+        <p>Quality Agricultural Products at Unbeatable Prices</p>
+        <button onclick="location.href='/products/'">Shop Now</button>
+    </div>
+
+    <div class="container">
+        <!-- Stats Section -->
+        <div class="stats">
+            <div class="stat-box">
+                <h3>1000+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Product Varieties</p>
+            </div>
+            <div class="stat-box">
+                <h3>15 Years</h3>
+                <p>In Business</p>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <h2>Why Choose Aura Farms?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>🌱 100% Pure</h3>
+                <p>No artificial additives. Pure natural products from our farms.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🚚 Fast Delivery</h3>
+                <p>Quick shipping to your doorstep anywhere in the country.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💰 Best Prices</h3>
+                <p>Competitive prices without compromising quality.</p>
+            </div>
+            <div class="feature-card">
+                <h3>✅ Quality Assured</h3>
+                <p>All products undergo strict quality checks.</p>
+            </div>
+        </div>
+
+        <!-- Featured Products -->
+        <h2>Featured Products - Order Now!</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🍚</div>
+                <div class="product-info">
+                    <h3>Premium Basmati Rice</h3>
+                    <p>Long-grain, fragrant rice perfect for biryanis and pilafs. Fresh from our fields.</p>
+                    <div class="price">₹500 per kg</div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <input type="number" id="q1" value="1" min="1">
+                        <span>kg</span>
+                    </div>
+                    <button class="buy-btn" onclick="orderProduct('Basmati Rice', 500, 'q1')">🛒 Order Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🌾</div>
+                <div class="product-info">
+                    <h3>Sona Masoori Rice</h3>
+                    <p>Medium-grain rice with excellent aroma. Perfect for everyday cooking.</p>
+                    <div class="price">₹350 per kg</div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <input type="number" id="q2" value="1" min="1">
+                        <span>kg</span>
+                    </div>
+                    <button class="buy-btn" onclick="orderProduct('Sona Masoori Rice', 350, 'q2')">🛒 Order Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🌽</div>
+                <div class="product-info">
+                    <h3>Organic Whole Wheat</h3>
+                    <p>Fresh organic wheat grains. Ideal for flour and cooking.</p>
+                    <div class="price">₹400 per kg</div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <input type="number" id="q3" value="1" min="1">
+                        <span>kg</span>
+                    </div>
+                    <button class="buy-btn" onclick="orderProduct('Organic Wheat', 400, 'q3')">🛒 Order Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🥬</div>
+                <div class="product-info">
+                    <h3>Fresh Vegetables Mix</h3>
+                    <p>Seasonal fresh vegetables. Picked fresh daily from our farm.</p>
+                    <div class="price">₹300 per kg</div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <input type="number" id="q4" value="1" min="1">
+                        <span>kg</span>
+                    </div>
+                    <button class="buy-btn" onclick="orderProduct('Fresh Vegetables', 300, 'q4')">🛒 Order Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🍞</div>
+                <div class="product-info">
+                    <h3>Organic Brown Rice</h3>
+                    <p>Nutritious brown rice with all the bran intact. High in fiber.</p>
+                    <div class="price">₹450 per kg</div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <input type="number" id="q5" value="1" min="1">
+                        <span>kg</span>
+                    </div>
+                    <button class="buy-btn" onclick="orderProduct('Brown Rice', 450, 'q5')">🛒 Order Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🌾</div>
+                <div class="product-info">
+                    <h3>HMT Kolam Rice</h3>
+                    <p>Traditional variety rice. Perfect for making curd rice and pulao.</p>
+                    <div class="price">₹320 per kg</div>
+                    <div class="quantity-selector">
+                        <label>Quantity:</label>
+                        <input type="number" id="q6" value="1" min="1">
+                        <span>kg</span>
+                    </div>
+                    <button class="buy-btn" onclick="orderProduct('HMT Rice', 320, 'q6')">🛒 Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%); color: white; padding: 50px 20px; border-radius: 10px; text-align: center; margin: 40px 0;">
+            <h2 style="color: white; border: none;">View Complete Collection</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Browse our complete range of premium agricultural products and place your order today!</p>
+            <button style="background-color: white; color: #27ae60; padding: 15px 40px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; font-weight: bold;" onclick="location.href='/products/'">Shop All Products →</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>🌾 Aura Farms</strong> - Your Trusted Agricultural Partner</p>
+        <p>Email: info@aurafarms.com | Phone: +91-9573-055-453 | WhatsApp: +91-9573-055-453</p>
+        <p>Address: 123 Agriculture Lane, Farm City, ST 12345</p>
+        <p>&copy; 2026 Aura Farms. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function orderProduct(product, price, quantityId) {
+            const quantity = document.getElementById(quantityId).value;
+            const total = price * quantity;
+            const message = `Order Confirmed!\n\n📦 Product: ${product}\n💰 Price: ₹${price}/kg\n📊 Quantity: ${quantity} kg\n💵 Total: ₹${total}\n\nContact us via WhatsApp: +91-9573-055-453 to confirm your order!`;
+            alert(message);
+        }
+    </script>
+</body>
+
+</html>

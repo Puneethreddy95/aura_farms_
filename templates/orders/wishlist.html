@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}My Wishlist — Aura Farms{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header"><h1>❤️ My Wishlist</h1></div>
+
+    {% if wishlist_items %}
+    <div class="products-grid">
+        {% for item in wishlist_items %}
+        <div class="product-card">
+            <a href="{% url 'product_detail' item.product.slug %}">
+                <div class="product-card-image">
+                    <img src="{{ item.product.get_image_url }}" alt="{{ item.product.name }}">
+                </div>
+            </a>
+            <div class="product-card-body">
+                <span class="category-tag">{{ item.product.category.name }}</span>
+                <h3><a href="{% url 'product_detail' item.product.slug %}" style="color:inherit;">{{ item.product.name }}</a></h3>
+                <p class="description">{{ item.product.description|truncatewords:12 }}</p>
+            </div>
+            <div class="product-card-footer" style="flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+                    <span class="product-price">₹{{ item.product.price|floatformat:0 }} <small>/kg</small></span>
+                    <span class="text-muted" style="font-size:0.8em;">Added {{ item.added_at|timesince }} ago</span>
+                </div>
+                <div style="display:flex;gap:8px;width:100%;">
+                    <a href="{% url 'product_detail' item.product.slug %}" class="btn btn-primary btn-sm" style="flex:1;">🛒 Buy Now</a>
+                    <form method="post" action="{% url 'toggle_wishlist' item.product.id %}" style="flex:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm" title="Remove">✕</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>Your wishlist is empty</h2>
+        <p>Save products you love and come back to them later.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg">Browse Products</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
